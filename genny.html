@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine for Genny 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,Arial}
+
+body{
+    height:100vh;
+    background:linear-gradient(160deg,#ff5f8f,#ffb6c1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.reel{
+    width:100%;
+    max-width:420px;
+    height:100vh;
+    padding:24px;
+    text-align:center;
+    position:relative;
+    color:white;
+}
+
+/* Progress bar */
+.progress{
+    position:absolute;
+    top:10px;
+    left:10px;
+    right:10px;
+    height:4px;
+    background:rgba(255,255,255,0.3);
+    border-radius:10px;
+}
+.bar{
+    height:100%;
+    width:0%;
+    background:white;
+    transition:width 1.6s linear;
+}
+
+/* Stickers */
+.sticker{
+    position:absolute;
+    font-size:34px;
+    animation:floaty 3s ease-in-out infinite;
+    pointer-events:none;
+}
+.b1{top:60px;left:15px}
+.b2{top:60px;right:15px}
+.b3{bottom:140px;left:10px}
+.b4{bottom:140px;right:10px}
+
+@keyframes floaty{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+}
+
+.text,.final{
+    font-size:22px;
+    font-weight:600;
+    line-height:1.4;
+    margin-top:40vh;
+}
+
+.heart{
+    font-size:54px;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.25)}
+    100%{transform:scale(1)}
+}
+
+.buttons{
+    margin-top:25px;
+    position:relative;
+}
+
+button{
+    padding:12px 26px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.yes{background:#ff2e63;color:white}
+.no{background:#eee;color:#555;position:absolute}
+
+/* Music button */
+.music{
+    background:rgba(255,255,255,0.25);
+    color:white;
+    margin-top:18px;
+}
+
+/* Gifts */
+.gift{
+    position:absolute;
+    font-size:28px;
+    animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-20px);opacity:1}
+    100%{transform:translateY(700px);opacity:0}
+}
+
+/* Name glow */
+.name{
+    font-size:34px;
+    font-weight:700;
+    animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #fff}
+    to{text-shadow:0 0 30px #ffd1dc}
+}
+
+/* Rose animation */
+.rose{
+    font-size:44px;
+    margin-top:14px;
+    animation:rise 1.5s ease-out forwards;
+}
+
+@keyframes rise{
+    from{transform:translateY(40px);opacity:0}
+    to{transform:translateY(0);opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="reel" id="reel">
+
+    <div class="progress"><div class="bar" id="bar"></div></div>
+
+    <div class="sticker b1">🧸</div>
+    <div class="sticker b2">🧸</div>
+    <div class="sticker b3">💝</div>
+    <div class="sticker b4">🌹</div>
+
+    <div id="content">
+        <div class="heart">❤️</div>
+        <div class="text">Tap to start 💕</div>
+    </div>
+
+</div>
+
+<script>
+const slides=[
+"Hey Genny 💖",
+"This is a small Valentine thing",
+"Nothing fancy… just real",
+"Some people feel special",
+"And you’re one of them 🌸",
+"You make moments warmer",
+"You make smiles easier 😊",
+"So today I want to ask…"
+];
+
+let i=0;
+const content=document.getElementById("content");
+const bar=document.getElementById("bar");
+
+document.getElementById("reel")
+.addEventListener("click",start,{once:true});
+
+function start(){
+    next();
+}
+
+function next(){
+    if(i>=slides.length){question();return;}
+    bar.style.width=((i+1)/slides.length)*100+"%";
+
+    let text=slides[i], c=0;
+    content.innerHTML=`<div class="text" id="type"></div>`;
+    const t=document.getElementById("type");
+
+    const typing=setInterval(()=>{
+        t.textContent+=text[c++];
+        if(c===text.length){
+            clearInterval(typing);
+            i++;
+            setTimeout(next,1600);
+        }
+    },42);
+}
+
+function question(){
+    bar.style.width="100%";
+    content.innerHTML=`
+        <div class="text">Will you be my Valentine? 💘</div>
+        <div class="buttons">
+            <button class="yes" onclick="yes()">Yes 💝</button>
+            <button class="no" id="no">No 🙃</button>
+        </div>
+        <button class="music" onclick="playSong()">🎶 Play our song</button>
+    `;
+
+    const n=document.getElementById("no");
+    n.style.left="120px";
+    n.onmouseover=n.ontouchstart=()=>{
+        n.style.left=Math.random()*160-80+"px";
+        n.style.top=Math.random()*40+"px";
+    };
+}
+
+function playSong(){
+    window.open(
+      "https://open.spotify.com/search/Until%20I%20Found%20You%20Stephen%20Sanchez",
+      "_blank"
+    );
+}
+
+function yes(){
+    content.innerHTML=`
+        <div class="final">
+            <div class="name">Genny 💖</div>
+            <div class="rose">🌹</div><br>
+            Happy Valentine’s Day ✨<br><br>
+            — From Nishant 💌
+        </div>
+    `;
+    gifts();
+}
+
+function gifts(){
+    const items=["🎁","🍫","🧸","💖","🌹"];
+    for(let i=0;i<40;i++){
+        const g=document.createElement("div");
+        g.className="gift";
+        g.textContent=items[Math.floor(Math.random()*items.length)];
+        g.style.left=Math.random()*100+"%";
+        document.body.appendChild(g);
+        setTimeout(()=>g.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
